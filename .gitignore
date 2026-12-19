@@ -47,3 +47,9 @@ _watcher_push.log
 
 # ---- Skrip bantu lama di folder antrean (tidak dipakai, jangan diunggah) ----
 Antrean-surat/_buat_*.py
+
+# ---- Log persetujuan: memuat nomor WhatsApp petugas (repo ini PUBLIK) ----
+Antrean-surat/log_persetujuan.csv
+
+# ---- File percobaan sementara ----
+Data-desa/_tmp_*.ps1

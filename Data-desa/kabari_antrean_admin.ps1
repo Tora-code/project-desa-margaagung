@@ -166,6 +166,15 @@ function Periksa-Bersih($pesan, $baris) {
     if ($nik -and $nik.Length -ge 8 -and $pesan -match [regex]::Escape($nik.Substring($nik.Length - 8))) { return $false }
     foreach ($k in @("data_inti", "keperluan", "kontak")) {
         $v = "$($baris.$k)".Trim()
+        if ($k -eq "keperluan") {
+            # kata yang sudah ada di judul surat bukan kebocoran: keperluan
+            # "Keterangan kerja" vs jenis "Surat Keterangan Domisili" dulu
+            # memblokir notifikasi yang sebenarnya bersih.
+            foreach ($w in ("$($baris.jenis_surat)" -split '\s+')) {
+                if ($w.Length -ge 4) { $v = $v -replace [regex]::Escape($w), ' ' }
+            }
+            $v = $v.Trim()
+        }
         if ($v.Length -ge 8 -and $pesan -match [regex]::Escape($v.Substring(0, 8))) { return $false }
     }
     if ($pesan -match 'Dusun|RT\s?[0-9]|RW\s?[0-9]') { return $false }

@@ -3,6 +3,8 @@
 Sistem administrasi persuratan & data kependudukan Desa Marga Agung berbasis
 PowerShell + Python (CSV sebagai basis data).
 
+[Video demo ChetBot :](https://drive.google.com/file/d/12OCT7lFDAx4XM70wQZQqSB0pjc05VwVn/view?usp=sharing)
+
 ## Struktur
 
 | Folder | Isi |
